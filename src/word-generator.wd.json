@@ -1,0 +1,59 @@
+{
+  "name": "word-generator",
+  "title": "Word Generator",
+  "description": "Two-step demo: a human provides a word, then a container lists every dictionary word that can be formed from its letters.",
+  "triggers": [
+    {
+      "name": "manual",
+      "type": "manual"
+    }
+  ],
+  "steps": [
+    {
+      "id": "provide-word",
+      "name": "Provide Word",
+      "type": "creation",
+      "executor": "human",
+      "description": "Enter a word; the next step finds every word that can be made from its letters.",
+      "params": [
+        {
+          "name": "word",
+          "type": "string",
+          "required": true,
+          "description": "The source word, e.g. 'listen'"
+        }
+      ]
+    },
+    {
+      "id": "generate-words",
+      "name": "Generate Words",
+      "type": "creation",
+      "executor": "script",
+      "plugin": "script-container",
+      "description": "Reads {word} from /output/input.json and writes all formable dictionary words to /output/result.json + words.txt.",
+      "script": {
+        "image": "mediforce-agent:word-generator",
+        "repo": "vedhav/mediforce-word-generator",
+        "commit": "0000000000000000000000000000000000000000",
+        "dockerfile": "Dockerfile",
+        "command": "python3 /app/run.py"
+      }
+    },
+    {
+      "id": "done",
+      "name": "Done",
+      "type": "terminal",
+      "executor": "human"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "provide-word",
+      "to": "generate-words"
+    },
+    {
+      "from": "generate-words",
+      "to": "done"
+    }
+  ]
+}
