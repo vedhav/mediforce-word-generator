@@ -8,6 +8,9 @@
       "type": "manual"
     }
   ],
+  "env": {
+    "GITHUB_TOKEN": "{{GITHUB_TOKEN}}"
+  },
   "steps": [
     {
       "id": "provide-word",
@@ -34,8 +37,9 @@
       "script": {
         "image": "mediforce-agent:word-generator",
         "repo": "vedhav/mediforce-word-generator",
-        "commit": "0000000000000000000000000000000000000000",
+        "commit": "f318fd148081b21e25bda414e9212693511884ac",
         "dockerfile": "Dockerfile",
+        "repoAuth": "GITHUB_TOKEN",
         "command": "python3 /app/run.py"
       }
     },
